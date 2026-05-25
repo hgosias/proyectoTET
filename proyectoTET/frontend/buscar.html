@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransEcoTec - Buscador</title>
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+
+    <nav class="navbar">
+        <div class="brand-container">
+            <button class="menu-toggle" id="menuToggleBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="dashboard.html" class="navbar-brand">
+                <img src="images/transecotecRlogo.png" alt="TransEcoTec Logo" class="logo-img">
+            </a>
+        </div>
+        <div class="user-menu">
+            <span class="role-badge" id="userRoleBadge">Rol</span>
+            <span id="userNameDisplay">Cargando...</span>
+            <button class="logout-btn" onclick="cerrarSesion()"><i class="fas fa-sign-out-alt"></i> Salir</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Inicio</a></li>
+                <li id="menuDinamico"></li>
+                <li><a href="buscar.html" class="active"><i class="fas fa-search"></i> Buscar Ofertas</a></li>
+                <li><a href="acuerdos.html"><i class="fas fa-handshake"></i> Mis Acuerdos</a></li>
+                <li><a href="perfil.html"><i class="fas fa-user-circle"></i> Mi Perfil</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1 id="tituloBuscador">Buscador de Oportunidades</h1>
+                <p id="subtituloBuscador" class="page-header-subtitle">Cargando preferencias...</p>
+            </div>
+
+            <div class="search-bar">
+                <div class="search-input">
+                    <label for="filtroOrigen" class="sr-only">Ciudad de Origen</label>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <input type="text" id="filtroOrigen" placeholder="Ciudad de Origen...">
+                </div>
+                <div class="search-input">
+                    <label for="filtroDestino" class="sr-only">Ciudad de Destino</label>
+                    <i class="fas fa-flag-checkered"></i>
+                    <input type="text" id="filtroDestino" placeholder="Ciudad de Destino...">
+                </div>
+                <button class="btn-search" onclick="aplicarFiltros()"><i class="fas fa-search"></i> Filtrar</button>
+                <button class="btn-search btn-search-clear" onclick="limpiarFiltros()">Limpiar</button>
+            </div>
+
+            <div class="resultados-grid" id="resultadosContainer">
+                <p class="text-loading">Cargando datos...</p>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modalOferta">
+        <div class="modal">
+            <button class="close-btn" onclick="cerrarModalOferta()">&times;</button>
+            <h2>Contactar Anunciante</h2>
+            <p class="modal-oferta-desc">Facilita tu correo electrónico para que el anunciante pueda contactarte y negociar las condiciones.</p>
+            
+            <form id="formOferta">
+                <div class="input-group modal-oferta-input-group">
+                    <label for="emailContacto" class="sr-only">Tu correo electrónico</label>
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="emailContacto" placeholder="Tu correo electrónico..." required>
+                </div>
+                
+                <button type="submit" class="main-btn btn-submit-full">Enviar Petición</button>
+                <div id="mensajeOferta" class="mensaje mensaje-modal"></div>
+            </form>
+        </div>
+    </div>
+    
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="images/transecotecRlogo.png" alt="TransEcoTec Logo" class="logo-img">
+            </div>
+            <div class="footer-links">
+                <a href="legal.html#aviso-legal">Aviso Legal</a>
+                <a href="legal.html#privacidad">Política de Privacidad</a>
+                <a href="legal.html#cookies">Política de Cookies</a>
+                <a href="legal.html#terminos">Términos y Condiciones</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TransEcoTec&reg;. Todos los derechos reservados. Plataforma de transporte ecológico y eficiente.</p>
+        </div>
+    </footer>
+    <script src="js/buscar.js"></script>
+</body>
+</html>
